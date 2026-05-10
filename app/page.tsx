@@ -57,10 +57,13 @@ export default function Home() {
   }
 
   useEffect(() => {
+    const ipv4Endpoint = process.env.NEXT_PUBLIC_IPV4_ENDPOINT || "http://127.0.0.1:3000/api/ip";
+    const ipv6Endpoint = process.env.NEXT_PUBLIC_IPV6_ENDPOINT || "http://[::1]:3000/api/ip";
+
     json("/api/ip").then(setCurrent).catch(() => setCurrent({ ip: "Unavailable", version: "unknown" }));
     json("/api/check").then(setResult).catch(() => null);
-    json("http://127.0.0.1:3000/api/ip").then(setIpv4).catch(() => setIpv4({ ip: "Not available", version: "IPv4" }));
-    json("http://[::1]:3000/api/ip").then(setIpv6).catch(() => setIpv6({ ip: "Not available", version: "IPv6" }));
+    json(ipv4Endpoint).then(setIpv4).catch(() => setIpv4({ ip: "Not available", version: "IPv4" }));
+    json(ipv6Endpoint).then(setIpv6).catch(() => setIpv6({ ip: "Not available", version: "IPv6" }));
   }, []);
 
   return <main className="min-h-screen bg-[radial-gradient(circle_at_top,#1d4ed833,transparent_38rem)] px-4 py-10">
